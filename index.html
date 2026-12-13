@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ポケ厨あつまれ‼ | ポケモン対戦・考察コミュニティ</title>
+  <style>
+    :root {
+      --primary: #e63946;
+      --primary-dark: #c1121f;
+      --secondary: #1d3557;
+      --accent: #457b9d;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ball-icon {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fff 0%, #fff 46%, #1e293b 46%, #1e293b 54%, #ffccd5 54%, #ffccd5 100%);
+      border: 2px solid #1e293b;
+    }
+    .user-badge {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .user-badge:hover { background: rgba(255,255,255,0.3); }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      padding: 0 12px;
+    }
+    .tab-btn {
+      padding: 13px 16px;
+      border: none;
+      background: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    main {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px 60px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    h2 { font-size: 1.2rem; color: var(--secondary); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-sub {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-sub:hover { background: #cbd5e1; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .tag-warn { background: #fef3c7; color: #b45309; }
+    .tag-ok { background: #dcfce7; color: #15803d; }
+    .author-link {
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .thread-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .thread-item:last-child { border-bottom: none; }
+    .thread-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--secondary);
+      cursor: pointer;
+      margin: 4px 0;
+    }
+    .thread-title:hover { color: var(--primary); }
+    .meta { font-size: 0.82rem; color: var(--muted); }
+    .chat-box {
+      height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .chat-msg {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+    }
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+    .stat-label { width: 36px; font-weight: 700; }
+    .stat-val { width: 30px; text-align: right; font-weight: 700; }
+    .stat-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .stat-bar { height: 100%; background: var(--accent); border-radius: 4px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .party-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .poke-slot {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo"><span class="ball-icon"></span>ポケ厨あつまれ‼</div>
+    <button class="user-badge" id="profileBtn" onclick="openProfileModal()">トレーナー設定: 名無しのトレーナー</button>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="switchTab('bbs', this)">議論掲示板</button>
+    <button class="tab-btn" onclick="switchTab('chat', this)">全体チャット</button>
+    <button class="tab-btn" onclick="switchTab('db', this)">種族値・特性DB</button>
+    <button class="tab-btn" onclick="switchTab('party', this)">構築記事</button>
+    <button class="tab-btn" onclick="switchTab('news', this)">最新ニュース</button>
+    <button class="tab-btn" onclick="switchTab('report', this)">運営へ報告</button>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. 議論掲示板 -->
+  <section id="sec-bbs" class="section active">
+    <div class="card">
+      <div class="flex-between">
+        <div>
+          <h2>議論掲示板（7日間レスなしで自動削除）</h2>
+          <p class="meta">最終書き込みから7日経過したスレッドは自動的に整理されます。</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sub" onclick="simulateTimePass()">時間経過テスト(+3日)</button>
+          <button class="btn" onclick="toggleBox('newThreadBox')">＋ スレッド作成</button>
+        </div>
+      </div>
+
+      <div id="newThreadBox" style="display:none; border-top:1px solid var(--border); padding-top:14px; margin-top:10px;">
+        <select id="thCat">
+          <option value="対戦・環境考察">対戦・環境考察</option>
+          <option value="育成論・型相談">育成論・型相談</option>
+          <option value="交換・レイド募集">交換・レイド募集</option>
+          <option value="雑談">雑談</option>
+        </select>
+        <input id="thTitle" placeholder="スレッドタイトル（例：現環境のテラスタイプ結論パ議論）" />
+        <textarea id="thBody" rows="3" placeholder="最初の書き込み内容"></textarea>
+        <button class="btn" onclick="createThread()">スレッドを立てる</button>
+      </div>
+
+      <div id="threadList"></div>
+    </div>
+
+    <div id="threadDetail" class="card" style="display:none;"></div>
+  </section>
+
+  <!-- 2. 全体チャット -->
+  <section id="sec-chat" class="section">
+    <div class="card">
+      <div class="flex-between">
+        <div>
+          <h2>全体チャット（消えない永続ルーム）</h2>
+          <p class="meta">全トレーナーがいつでも雑談・対戦募集できる常設チャットです。</p>
+        </div>
+      </div>
+      <div id="chatBox" class="chat-box"></div>
+      <div style="display:flex; gap:8px;">
+        <input id="chatInput" style="margin-bottom:0;" placeholder="メッセージを入力（Enterで送信）" onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn" style="white-space:nowrap;" onclick="sendChat()">送信</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 種族値・特性DB -->
+  <section id="sec-db" class="section">
+    <div class="card">
+      <div class="flex-between">
+        <h2>ポケモン種族値・特性データベース</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="dbSearch" style="width:200px; margin:0;" placeholder="名前・タイプで検索" oninput="renderDB()" />
+          <select id="dbSort" style="width:170px; margin:0;" onchange="renderDB()">
+            <option value="total">合計種族値順</option>
+            <option value="s">素早さ(S)順</option>
+            <option value="a">攻撃(A)順</option>
+            <option value="c">特攻(C)順</option>
+          </select>
+        </div>
+      </div>
+      <div id="dbGrid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <!-- 4. 構築記事 -->
+  <section id="sec-party" class="section">
+    <div class="card">
+      <div class="flex-between">
+        <h2>構築記事一覧</h2>
+        <button class="btn" onclick="toggleBox('newPartyBox')">＋ 構築記事を書く</button>
+      </div>
+      <div id="newPartyBox" style="display:none; border-top:1px solid var(--border); padding-top:14px;">
+        <input id="pTitle" placeholder="記事タイトル（例：【S24最終2桁】対面サイクルスタン）" />
+        <input id="pMembers" placeholder="使用ポケモン6匹（カンマ区切り：カイリュー@ゴツメ, ハバタクカミ@眼鏡, ...）" />
+        <textarea id="pConcept" rows="4" placeholder="構築の経緯・基本選出・重いポケモン対策など"></textarea>
+        <button class="btn" onclick="createParty()">構築記事を公開する</button>
+      </div>
+      <div id="partyList"></div>
+    </div>
+  </section>
+
+  <!-- 5. 最新ニュース -->
+  <section id="sec-news" class="section">
+    <div class="card">
+      <h2>ポケモン最新ニュース</h2>
+      <div id="newsList"></div>
+    </div>
+  </section>
+
+  <!-- 6. 運営へ報告 -->
+  <section id="sec-report" class="section">
+    <div class="card">
+      <h2>管理者への発言・ミス報告</h2>
+      <p class="meta" style="margin-bottom:10px;">種族値データの誤り、機能改善の要望などを管理者に直接送信できます。</p>
+      <select id="repType">
+        <option value="データミス報告">データベースの数値・特性ミス報告</option>
+        <option value="機能改善要望">新機能・UI改善の要望</option>
+        <option value="不具合・荒らし報告">不具合・規約違反の報告</option>
+      </select>
+      <textarea id="repBody" rows="3" placeholder="詳細な内容を入力してください"></textarea>
+      <button class="btn" onclick="sendReport()">管理者に送信する</button>
+    </div>
+    <div class="card">
+      <h2>受付済みの報告・対応状況</h2>
+      <div id="reportList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- モーダル -->
+<div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+  const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+  let timeOffset = 0;
+
+  const POKEMON_DB = [
+    { name: "カイリュー", types: "ドラゴン / ひこう", abilities: ["せいしんりょく", "マルチスケイル(夢)"], stats: [91, 134, 95, 100, 100, 80] },
+    { name: "ハバタクカミ", types: "ゴースト / フェアリー", abilities: ["こだいかっせい"], stats: [55, 55, 55, 135, 135, 135] },
+    { name: "ガブリアス", types: "ドラゴン / じめん", abilities: ["すながくれ", "さめはだ(夢)"], stats: [108, 130, 95, 80, 85, 102] },
+    { name: "サーフゴー", types: "はがね / ゴースト", abilities: ["おうごんのからだ"], stats: [87, 60, 95, 133, 91, 84] },
+    { name: "パオジアン", types: "あく / こおり", abilities: ["わざわいのつるぎ"], stats: [80, 120, 80, 90, 65, 135] },
+    { name: "ウーラオス(れんげき)", types: "かくとう / みず", abilities: ["ふかしのこぶし"], stats: [100, 130, 100, 63, 60, 97] },
+    { name: "ガチグマ(アカツキ)", types: "じめん / ノーマル", abilities: ["しんがん"], stats: [113, 70, 120, 135, 65, 52] },
+    { name: "オーガポン(かまど)", types: "くさ / ほのお", abilities: ["かたやぶり", "おもかげやどし"], stats: [80, 120, 84, 60, 96, 110] },
+    { name: "ブリジュラス", types: "はがね / ドラゴン", abilities: ["じきゅうりょく", "がんじょう", "すじがねいり(夢)"], stats: [90, 105, 130, 125, 65, 85] },
+    { name: "ヘイラッシャ", types: "みず", abilities: ["てんねん", "どんかん", "みずのベール(夢)"], stats: [150, 100, 115, 65, 65, 35] }
+  ];
+
+  const NEWS_DATA = [
+    { id: 1, tag: "レギュレーション", date: "2026-12-10", title: "ランクバトル新シーズン開幕！使用率トップ30の変動まとめ", body: "新シーズン開幕から1週間が経過し、カイリュー・サーフゴー・ガチグマ(アカツキ)を軸とした対面サイクル構築が上位帯で急増しています。テラスタイプはステラとノーマルの採用率が上昇中です。" },
+    { id: 2, tag: "大会情報", date: "2026-12-05", title: "オンライン仲間大会「ポケ厨杯」エントリー受付開始", body: "週末21時よりシングルバトル6350ルールの仲間大会を開催します。上位入賞者にはサイト内限定称号バッジが付与されます。" },
+    { id: 3, tag: "データベース更新", date: "2026-12-01", title: "種族値・特性データベースの検索速度を改善しました", body: "素早さ順・合計種族値順でのソート機能を強化し、スマートフォン画面でも各ステータスバーが見やすくなりました。" }
+  ];
+
+  const defaultState = {
+    user: { name: "名無しのトレーナー", bio: "シングルランクマ勢です！", xUrl: "", ytUrl: "", otherUrl: "" },
+    threads: [
+      {
+        id: 101,
+        cat: "対戦・環境考察",
+        title: "現環境のカイリューのテラスタイプ、結局どれが一番強い？",
+        author: { name: "竜舞マニア", bio: "最高レート2050", xUrl: "https://x.com", ytUrl: "", otherUrl: "" },
+        updatedAt: Date.now() - 3600 * 1000 * 5,
+        posts: [
+          { author: { name: "竜舞マニア", bio: "最高レート2050", xUrl: "https://x.com", ytUrl: "", otherUrl: "" }, text: "ノーマル神速も強いけど、最近はフェアリーテラバや飛行テラバも刺さりが良い気がする。みんなの意見を聞きたい！", time: "5時間前" },
+          { author: { name: "鋼テラス信者", bio: "サイクル好き", xUrl: "", ytUrl: "", otherUrl: "" }, text: "パオジアンとハバタクカミを同時に見られる鋼テラス＋アイアンヘッドが安定感抜群だと思う。", time: "2時間前" }
+        ]
+      }
+    ],
+    chats: [
+      { author: { name: "管理人", bio: "ポケ厨あつまれ‼運営", xUrl: "", ytUrl: "", otherUrl: "" }, text: "「ポケ厨あつまれ‼」へようこそ！全体チャットは消えないので気軽に雑談・対戦募集に使ってください。", time: "常設" },
+      { author: { name: "ミミッキュ推し", bio: "化けの皮信者", xUrl: "", ytUrl: "", otherUrl: "" }, text: "今からカジュアルで試運転する人いますかー？", time: "10分前" }
+    ],
+    parties: [
+      {
+        title: "【対面構築】カイリュー＋サーフゴー＋暁ガチグマ基本選出スタン",
+        author: { name: "竜舞マニア", bio: "最高レート2050", xUrl: "https://x.com", ytUrl: "", otherUrl: "" },
+        members: ["カイリュー@ゴツメ", "サーフゴー@スカーフ", "ガチグマ(暁)@チョッキ", "パオジアン@タスキ", "ウーラオス@パンチグローブ", "ハバタクカミ@ブーストエナジー"],
+        concept: "初手のパオジアンまたはウーラオスで数的有利を取り、クッションのカイリューと高耐久の暁ガチグマで詰め切る王道対面構築です。"
+      }
+    ],
+    reports: [
+      { type: "機能改善要望", text: "種族値データベースに素早さ順ソートを追加してほしいです。", status: "対応完了", date: "2026-12-01" }
+    ]
+  };
+
+  let state = JSON.parse(localStorage.getItem("pokechu_state")) || defaultState;
+  function saveState() { localStorage.setItem("pokechu_state", JSON.stringify(state)); }
+  function now() { return Date.now() + timeOffset; }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("sec-" + id).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function toggleBox(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "none" ? "block" : "none";
+  }
+
+  // プロフィール設定
+  function updateProfileBtn() {
+    document.getElementById("profileBtn").textContent = "トレーナー設定: " + state.user.name;
+  }
+
+  function openProfileModal() {
+    document.getElementById("modalContent").innerHTML = `
+      <h2 style="margin-bottom:12px;">トレーナープロフィール設定</h2>
+      <label class="meta">ニックネーム</label>
+      <input id="inName" value="${escapeHtml(state.user.name)}" />
+      <label class="meta">一言コメント</label>
+      <input id="inBio" value="${escapeHtml(state.user.bio)}" />
+      <label class="meta">X (旧Twitter) URL</label>
+      <input id="inX" placeholder="https://x.com/..." value="${escapeHtml(state.user.xUrl)}" />
+      <label class="meta">YouTube URL</label>
+      <input id="inYt" placeholder="https://youtube.com/..." value="${escapeHtml(state.user.ytUrl)}" />
+      <label class="meta">その他URL（ブログ・構築記事など）</label>
+      <input id="inOther" placeholder="https://..." value="${escapeHtml(state.user.otherUrl)}" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-sub" onclick="closeModal()">閉じる</button>
+        <button class="btn" onclick="saveProfile()">保存する</button>
+      </div>
+    `;
+    document.getElementById("modalBg").classList.add("open");
+  }
+
+  function saveProfile() {
+    state.user.name = document.getElementById("inName").value.trim() || "名無しのトレーナー";
+    state.user.bio = document.getElementById("inBio").value.trim();
+    state.user.xUrl = document.getElementById("inX").value.trim();
+    state.user.ytUrl = document.getElementById("inYt").value.trim();
+    state.user.otherUrl = document.getElementById("inOther").value.trim();
+    saveState();
+    updateProfileBtn();
+    closeModal();
+  }
+
+  function showTrainerCard(authorObj) {
+    const links = [];
+    if (authorObj.xUrl) links.push(`<a class="btn" style="text-decoration:none;" href="${escapeHtml(authorObj.xUrl)}" target="_blank">X (Twitter)</a>`);
+    if (authorObj.ytUrl) links.push(`<a class="btn" style="text-decoration:none; background:#dc2626;" href="${escapeHtml(authorObj.ytUrl)}" target="_blank">YouTube</a>`);
+    if (authorObj.otherUrl) links.push(`<a class="btn btn-sub" style="text-decoration:none;" href="${escapeHtml(authorObj.otherUrl)}" target="_blank">Webサイト</a>`);
+
+    document.getElementById("modalContent").innerHTML = `
+      <span class="tag">トレーナーカード</span>
+      <h2 style="margin:8px 0;">${escapeHtml(authorObj.name)}</h2>
+      <p style="margin-bottom:14px;">${escapeHtml(authorObj.bio || "よろしくお願いします！")}</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        ${links.length ? links.join("") : '<span class="meta">SNSリンクは未登録です</span>'}
+      </div>
+      <button class="btn btn-sub" onclick="closeModal()">閉じる</button>
+    `;
+    document.getElementById("modalBg").classList.add("open");
+  }
+
+  function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
+
+  // 1. 掲示板
+  function renderThreads() {
+    const activeThreads = state.threads.filter(t => (now() - t.updatedAt) < SEVEN_DAYS);
+    if (activeThreads.length !== state.threads.length) {
+      state.threads = activeThreads;
+      saveState();
+    }
+    const list = document.getElementById("threadList");
+    if (!activeThreads.length) {
+      list.innerHTML = `<p class="meta" style="padding:16px 0;">現在アクティブなスレッドはありません。新しくスレッドを作成してください。</p>`;
+      return;
+    }
+    list.innerHTML = activeThreads.map(t => {
+      const remMs = SEVEN_DAYS - (now() - t.updatedAt);
+      const remDays = Math.floor(remMs / (24 * 3600 * 1000));
+      const remHours = Math.floor((remMs % (24 * 3600 * 1000)) / (3600 * 1000));
+      return `
+        <div class="thread-item">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="tag">${escapeHtml(t.cat)}</span>
+            <span class="tag tag-warn">自動削除まで残り ${remDays}日${remHours}時間</span>
+            <span class="meta">レス数: ${t.posts.length}</span>
+          </div>
+          <div class="thread-title" onclick="openThread(${t.id})">${escapeHtml(t.title)}</div>
+          <div class="meta">作成者: <span class="author-link" onclick='showTrainerCard(${JSON.stringify(t.author)})'>${escapeHtml(t.author.name)}</span></div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function createThread() {
+    const title = document.getElementById("thTitle").value.trim();
+    const body = document.getElementById("thBody").value.trim();
+    const cat = document.getElementById("thCat").value;
+    if (!title || !body) return alert("タイトルと本文を入力してください。");
+    const newTh = {
+      id: Date.now(),
+      cat,
+      title,
+      author: { ...state.user },
+      updatedAt: now(),
+      posts: [{ author: { ...state.user }, text: body, time: "たった今" }]
+    };
+    state.threads.unshift(newTh);
+    saveState();
+    document.getElementById("thTitle").value = "";
+    document.getElementById("thBody").value = "";
+    toggleBox("newThreadBox");
+    renderThreads();
+    openThread(newTh.id);
+  }
+
+  function openThread(id) {
+    const t = state.threads.find(x => x.id === id);
+    if (!t) return;
+    const box = document.getElementById("threadDetail");
+    box.style.display = "block";
+    box.innerHTML = `
+      <div class="flex-between">
+        <h2>${escapeHtml(t.title)}</h2>
+        <button class="btn btn-sub" onclick="document.getElementById('threadDetail').style.display='none'">閉じる</button>
+      </div>
+      <div style="margin-bottom:14px;">
+        ${t.posts.map((p, idx) => `
+          <div class="chat-msg">
+            <div class="meta">
+              <strong>${idx + 1}:</strong>
+              <span class="author-link" onclick='showTrainerCard(${JSON.stringify(p.author)})'>${escapeHtml(p.author.name)}</span>
+              ・ ${escapeHtml(p.time)}
+            </div>
+            <div style="margin-top:4px; white-space:pre-wrap;">${escapeHtml(p.text)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <textarea id="replyText" rows="2" placeholder="返信を書き込む（書き込みすると削除タイマーが7日間にリセットされます）"></textarea>
+      <button class="btn" onclick="postReply(${t.id})">返信する</button>
+    `;
+    box.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function postReply(id) {
+    const text = document.getElementById("replyText").value.trim();
+    if (!text) return;
+    const t = state.threads.find(x => x.id === id);
+    t.posts.push({ author: { ...state.user }, text, time: "たった今" });
+    t.updatedAt = now();
+    saveState();
+    renderThreads();
+    openThread(id);
+  }
+
+  function simulateTimePass() {
+    timeOffset += 3 * 24 * 3600 * 1000;
+    renderThreads();
+    alert("テスト用に時間を3日進めました。7日経過したスレッドは自動削除されます。");
+  }
+
+  // 2. 全体チャット
+  function renderChat() {
+    const box = document.getElementById("chatBox");
+    box.innerHTML = state.chats.map(c => `
+      <div class="chat-msg">
+        <div class="meta">
+          <span class="author-link" onclick='showTrainerCard(${JSON.stringify(c.author)})'>${escapeHtml(c.author.name)}</span>
+          ・ ${escapeHtml(c.time)}
+        </div>
+        <div>${escapeHtml(c.text)}</div>
+      </div>
+    `).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sendChat() {
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+    if (!text) return;
+    const d = new Date();
+    const timeStr = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
+    state.chats.push({ author: { ...state.user }, text, time: timeStr });
+    saveState();
+    input.value = "";
+    renderChat();
+  }
+
+  // 3. 種族値DB
+  function renderDB() {
+    const q = document.getElementById("dbSearch").value.trim();
+    const sortBy = document.getElementById("dbSort").value;
+    let list = POKEMON_DB.filter(p => p.name.includes(q) || p.types.includes(q));
+    const idxMap = { a: 1, c: 3, s: 5 };
+    list.sort((a, b) => {
+      if (sortBy === "total") {
+        const sumA = a.stats.reduce((x, y) => x + y, 0);
+        const sumB = b.stats.reduce((x, y) => x + y, 0);
+        return sumB - sumA;
+      }
+      return b.stats[idxMap[sortBy]] - a.stats[idxMap[sortBy]];
+    });
+    const labels = ["HP", "攻撃", "防御", "特攻", "特防", "素早"];
+    document.getElementById("dbGrid").innerHTML = list.map(p => {
+      const total = p.stats.reduce((x, y) => x + y, 0);
+      return `
+        <div class="card" style="margin-bottom:0;">
+          <div class="flex-between" style="margin-bottom:6px;">
+            <strong>${p.name}</strong>
+            <span class="tag">${p.types}</span>
+          </div>
+          <div class="meta" style="margin-bottom:8px;">特性: ${p.abilities.join(" / ")}</div>
+          ${p.stats.map((val, i) => `
+            <div class="stat-row">
+              <span class="stat-label">${labels[i]}</span>
+              <span class="stat-val">${val}</span>
+              <div class="stat-bar-bg"><div class="stat-bar" style="width:${Math.min(100, Math.round(val / 160 * 100))}%"></div></div>
+            </div>
+          `).join("")}
+          <div style="text-align:right; font-weight:800; font-size:0.88rem; margin-top:6px;">合計種族値: ${total}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // 4. 構築記事
+  function renderParties() {
+    document.getElementById("partyList").innerHTML = state.parties.map(p => `
+      <div class="thread-item">
+        <div class="thread-title">${escapeHtml(p.title)}</div>
+        <div class="meta">投稿者: <span class="author-link" onclick='showTrainerCard(${JSON.stringify(p.author)})'>${escapeHtml(p.author.name)}</span></div>
+        <div class="party-grid">
+          ${p.members.map(m => `<div class="poke-slot">${escapeHtml(m)}</div>`).join("")}
+        </div>
+        <p style="font-size:0.92rem; white-space:pre-wrap;">${escapeHtml(p.concept)}</p>
+      </div>
+    `).join("");
+  }
+
+  function createParty() {
+    const title = document.getElementById("pTitle").value.trim();
+    const membersRaw = document.getElementById("pMembers").value.trim();
+    const concept = document.getElementById("pConcept").value.trim();
+    if (!title || !membersRaw || !concept) return alert("すべての項目を入力してください。");
+    const members = membersRaw.split(/[,、]/).map(s => s.trim()).filter(Boolean);
+    state.parties.unshift({ title, author: { ...state.user }, members, concept });
+    saveState();
+    document.getElementById("pTitle").value = "";
+    document.getElementById("pMembers").value = "";
+    document.getElementById("pConcept").value = "";
+    toggleBox("newPartyBox");
+    renderParties();
+  }
+
+  // 5. ニュース
+  function renderNews() {
+    document.getElementById("newsList").innerHTML = NEWS_DATA.map(n => `
+      <div class="thread-item">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="tag">${n.tag}</span>
+          <span class="meta">${n.date}</span>
+        </div>
+        <div class="thread-title" onclick="openNews(${n.id})">${n.title}</div>
+      </div>
+    `).join("");
+  }
+
+  function openNews(id) {
+    const n = NEWS_DATA.find(x => x.id === id);
+    document.getElementById("modalContent").innerHTML = `
+      <span class="tag">${n.tag}</span> <span class="meta">${n.date}</span>
+      <h2 style="margin:10px 0;">${n.title}</h2>
+      <p style="margin-bottom:16px;">${n.body}</p>
+      <button class="btn btn-sub" onclick="closeModal()">閉じる</button>
+    `;
+    document.getElementById("modalBg").classList.add("open");
+  }
+
+  // 6. 運営報告
+  function renderReports() {
+    document.getElementById("reportList").innerHTML = state.reports.map(r => `
+      <div class="thread-item">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="tag">${escapeHtml(r.type)}</span>
+          <span class="tag tag-ok">${escapeHtml(r.status)}</span>
+          <span class="meta">${escapeHtml(r.date)}</span>
+        </div>
+        <p style="margin-top:6px;">${escapeHtml(r.text)}</p>
+      </div>
+    `).join("");
+  }
+
+  function sendReport() {
+    const type = document.getElementById("repType").value;
+    const text = document.getElementById("repBody").value.trim();
+    if (!text) return alert("内容を入力してください。");
+    const d = new Date();
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    state.reports.unshift({ type, text, status: "受付済", date: dateStr });
+    saveState();
+    document.getElementById("repBody").value = "";
+    renderReports();
+    alert("管理者に送信しました！");
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  updateProfileBtn();
+  renderThreads();
+  renderChat();
+  renderDB();
+  renderParties();
+  renderNews();
+  renderReports();
+</script>
+</body>
+</html>
